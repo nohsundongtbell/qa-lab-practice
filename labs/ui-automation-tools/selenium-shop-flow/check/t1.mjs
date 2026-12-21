@@ -66,7 +66,7 @@ if (src.testFiles.length === 0) {
     message: reasons.length === 0 ? `모든 조건에서 통과 (${variants.map((v) => `화면 ${v}`).join(', ')} · 지연 ${latency} · 각 ${repeat}회)` : '조건을 채우지 못했습니다',
     details: reasons,
     hints: [
-      'Selenium 은 Playwright 처럼 자동으로 기다리지 않습니다. 요소가 나타나기를 driver.wait(until.elementLocated(…), 5000) 로 기다린 뒤 다루세요. 클릭 직후 화면이 바뀌는 것도 마찬가지입니다.',
+      'Selenium 은 Playwright 처럼 자동으로 기다리지 않습니다. 요소가 나타나기를 driver.wait(until.elementLocated(…), 10000) 로 기다린 뒤 다루세요(느린 응답이 이어질 수 있으니 시간은 넉넉히). 클릭 직후 화면이 바뀌는 것도 마찬가지입니다.',
       '화면 v2 에서 실패하면 CSS 클래스·순서에 기대고 있는 것입니다. aria-label, 버튼 글자, label 텍스트(XPath), data-testid 로 찾으세요.',
       '"기대와 다른 값"이면 사양서(apps/shop/SPEC.md)로 기대값을 다시 계산해 보세요. 실제 값은 알려 주지 않습니다.',
     ],

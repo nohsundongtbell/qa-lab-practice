@@ -257,6 +257,6 @@ describe('doctor', () => {
     expect([0, 1]).toContain(r.status)
     expect(r.out).toMatch(/Node\.js/)
     expect(r.out).toMatch(/포트 3000/)
-  })
+  }, 60_000) // 실제 docker 를 부른다. GitHub Windows 러너에서는 docker info 가 20초를 넘길 때가 있다 (nightly 2회 시간 초과)
 })
 

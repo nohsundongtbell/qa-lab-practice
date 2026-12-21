@@ -97,7 +97,12 @@ eed5621 CI 워크플로 · 309da89 연동 제안서 · cad76e1 Windows 체크리
    4. 각 랩 README 의 PowerShell 블록(특히 `docker run --mount "type=bind,source=$PWD\…"` 경로 형식, 네트워크 이름 `qa-lab-shop_default`).
    5. 통과 항목은 날짜·환경을 적고 해당 `TODO: verify-windows` 를 지움. 실패는 고쳐서 커밋·push.
    - GUI 가 필요한 것(Postman 앱, Wireshark 화면)은 사용자에게 확인 방법을 안내. **winget 설치는 실행 전에 사용자에게 묻기.**
-2. **CI** — `validate`·`publish-index`·`codeql` 은 첫 실행 성공(2026-10-03, CodeQL default setup 충돌 없음). `lab-ci`·`nightly` 도 2026-10-04 성공, 액션은 Node 24 버전으로 올림. 남은 것: `main` 브랜치 보호 규칙(`docs/CI.md`), 2026-10-19 `ubuntu-latest` 가 Ubuntu 26 으로 바뀐 뒤 첫 `nightly` 확인.
+2. **CI** — `validate`·`publish-index`·`codeql` 은 첫 실행 성공(2026-10-03, CodeQL default setup 충돌 없음). `lab-ci`·`nightly` 도 2026-10-04 성공, 액션은 Node 24 버전으로 올림. 남은 것: `main` 브랜치 보호 규칙(`docs/CI.md`).
+   - `nightly` 는 2026-10-19 Ubuntu 26 전환 뒤에도 성공. 다만 같은 커밋에서 49회 중 8회 간헐적으로 실패했다(#11·13·14·22·30·33·35·37). 로그를 본 4회의 원인과 조치(2026-11-20):
+     - Windows `validate` 의 `doctor` 단위 테스트가 실제 `docker info` 를 불러 20초 제한을 넘김(2회) → 이 테스트만 60초로.
+     - Locust 랩 starter t1 채점기가 1.4초 만에 예외로 죽어 `[실패]` 줄 없이 끝남(1회, 원인은 stderr 에만 남아 확인 못 함 `TODO: verify`) → 모든 `.mjs` 채점기를 `--import scripts/lib/check-guard.mjs` 로 실행해 예외를 `[실패]` 줄로 출력, E2E 실패 메시지에 stderr 도 포함.
+     - Selenium 랩 solution 이 v2·unstable 18회 실행 중 1회 요소 대기 시간 초과(1회) → 정답 테스트 대기 8초 → 15초, README·힌트의 예시 대기 5초 → 10초.
+     - 나머지 4회(#11·13·14·22)는 로그를 보지 않았다. 조치 뒤에도 실패가 나오면 그 로그부터 본다.
 3. ~~GitHub 기본 브랜치를 `main` 으로~~ — 완료. 2026-11-20 `git ls-remote --symref origin HEAD` 가 `refs/heads/main` 을 가리킴을 확인.
 4. **위키** — 원본은 `docs/wiki/`(12개 페이지 + `_Sidebar.md`, `README.md` 는 올리지 않음)이고, 고치면 같은 방법(`docs/wiki/README.md`)으로 다시 올린다. 2026-11-20 확인: 위키 저장소(https://github.com/nohsundongtbell/qa-lab-practice/wiki)의 모든 페이지가 main 의 `docs/wiki/` 와 같다(접근성 랩·Codespaces·Windows 안내 반영됨).
 5. **사용자 피드백**: 랩 1~3 직접 풀이 결과 → 반영 후 같은 기준을 다른 랩에도. 비개발자가 위키만 보고 설치~랩 1 채점을 해 보는 사용성 테스트 절차는 `docs/USABILITY_TEST.md`.
