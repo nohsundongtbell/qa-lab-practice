@@ -82,7 +82,7 @@ $env:QA_LAB_UI_VARIANT = "v2"; $env:QA_LAB_LATENCY = "unstable"; npx vitest run 
 <details>
 <summary>힌트 1 — 방향</summary>
 
-- Selenium의 `findElement`는 **지금 있는 요소**만 찾습니다. 클릭 직후나 페이지 이동 직후에는 아직 없을 수 있습니다. `await driver.wait(until.elementLocated(By…), 5000)`로 나타나기를 기다리세요.
+- Selenium의 `findElement`는 **지금 있는 요소**만 찾습니다. 클릭 직후나 페이지 이동 직후에는 아직 없을 수 있습니다. `await driver.wait(until.elementLocated(By…), 10000)`로 나타나기를 기다리세요. 느린 응답이 이어지면 몇 초가 걸릴 수 있으니 시간은 넉넉히 잡으세요(조건이 맞으면 바로 넘어갑니다).
 - 찾는 방법은 화면 구조가 아니라 사용자에게 보이는 이름으로: 버튼의 `aria-label`(`button[aria-label="…"]`), 버튼 글자·label 글자(XPath `//button[normalize-space()="…"]`, `//label[contains(., "…")]//input`), `data-testid`(`[data-testid="…"]`).
 - 지금 값을 한 번 읽고 비교하면(`getText()` 후 `expect`) 화면이 아직 바뀌기 전의 값을 읽을 수 있습니다.
 
@@ -91,7 +91,7 @@ $env:QA_LAB_UI_VARIANT = "v2"; $env:QA_LAB_LATENCY = "unstable"; npx vitest run 
 <details>
 <summary>힌트 2 — 조금 더 구체적으로</summary>
 
-- 값이 기대대로 바뀔 때까지 기다리려면 `driver.wait(async () => (await el.getText()) === '기대값', 5000)`처럼 **조건 함수**를 넘기세요. 화면이 다시 그려져 요소가 사라졌다면(`StaleElementReferenceError`) 조건 안에서 요소를 **다시 찾으세요**.
+- 값이 기대대로 바뀔 때까지 기다리려면 `driver.wait(async () => (await el.getText()) === '기대값', 10000)`처럼 **조건 함수**를 넘기세요. 화면이 다시 그려져 요소가 사라졌다면(`StaleElementReferenceError`) 조건 안에서 요소를 **다시 찾으세요**.
 - 테스트마다 새 브라우저를 띄우면(`beforeEach`/`afterEach`) 앞 테스트의 로그인 상태가 남지 않습니다.
 - 기대 금액은 사양서로 계산하세요: 상품 금액 합 − 등급 할인 + 배송비([QA 숍 사양서 §3·§5](../../../apps/shop/SPEC.md)). 앱이 보여 주는 값을 복사하지 마세요.
 - 수량 입력은 먼저 `clear()`한 뒤 `sendKeys`로 넣습니다.

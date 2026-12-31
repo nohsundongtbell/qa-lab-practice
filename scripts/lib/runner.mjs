@@ -1,4 +1,5 @@
 import path from 'node:path'
+import { fileURLToPath, pathToFileURL } from 'node:url'
 import { spawnSync } from 'node:child_process'
 import { checkFiles } from './lab-schema.mjs'
 
@@ -10,9 +11,12 @@ export function pickCheckFile(check, platform = process.platform) {
   return (platform === 'win32' ? files.find((f) => f.platform === 'windows') : files.find((f) => f.platform === 'unix')).file
 }
 
+/** 채점기가 예외로 죽어도 이유를 [실패] 줄로 보여 주는 안전장치 (check-guard.mjs) */
+const GUARD = pathToFileURL(path.join(path.dirname(fileURLToPath(import.meta.url)), 'check-guard.mjs')).href
+
 /** check 스크립트를 실행하는 명령(셸 없이 인자 배열). */
 export function commandFor(file, platform = process.platform) {
-  if (file.endsWith('.mjs')) return { cmd: process.execPath, args: [file] }
+  if (file.endsWith('.mjs')) return { cmd: process.execPath, args: ['--import', GUARD, file] }
   if (file.endsWith('.ps1')) return { cmd: 'powershell', args: ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', file] }
   if (file.endsWith('.sh')) return { cmd: 'sh', args: [file] }
   throw new Error(`실행할 수 없는 check 형식입니다: ${file}`)

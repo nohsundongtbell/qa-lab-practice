@@ -35,7 +35,7 @@ describe('랩 E2E', () => {
         it(`starter 로는 ${task.id} 가 실패한다`, () => {
           const r = check(slug, ['--from', 'starter', '--task', task.id])
           expect(r.status, r.stdout + r.stderr).toBe(1)
-          expect(r.stdout).toContain('[실패]')
+          expect(r.stdout, r.stdout + r.stderr).toContain('[실패]')
         }, 300_000)
       }
     })

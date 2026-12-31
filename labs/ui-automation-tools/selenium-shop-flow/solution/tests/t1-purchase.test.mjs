@@ -2,7 +2,9 @@ import { By, until } from 'selenium-webdriver'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { appUrl, createDriver, PASSWORD } from '../support/driver.mjs'
 
-const WAIT = 8000
+// 지연 unstable 에서는 요청 하나가 최대 2.5초 걸리고, 화면 하나가 요청 2~3개를 이어서 기다리기도 한다
+// (예: 장바구니 → 금액 계산). CI 러너가 느릴 때도 버티도록 넉넉히 잡는다. 조건이 맞으면 바로 넘어가므로 느려지지 않는다.
+const WAIT = 15000
 let driver
 
 // 테스트마다 새 브라우저를 띄운다 — 앞 테스트의 로그인 상태가 남지 않도록.
