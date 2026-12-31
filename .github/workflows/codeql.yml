@@ -8,6 +8,7 @@ on:
     branches: [main]
   schedule:
     - cron: '41 19 * * 3'
+  workflow_dispatch: # 필수 체크(analyze)가 빠졌을 때 손으로 다시 돌릴 수 있게
 
 concurrency:
   group: codeql-${{ github.ref }}

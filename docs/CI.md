@@ -57,6 +57,7 @@ npm run down
 
 ## 저장소 설정 권장
 - main 브랜치 보호 (2026-10-04 설정): PR 로만 합치기(승인 수 0 — 혼자 쓰는 저장소), 관리자에게도 적용, 강제 push·삭제 금지, 최신 main 포함은 요구하지 않음. 필수 체크: `validate (ubuntu-latest)`, `validate (macos-latest)`, `validate (windows-latest)`, `api (단위·통합, 결함 독립성)`, `analyze`(CodeQL), `lab-ci 결과`. `lab-ci`의 랩 잡 이름은 PR 마다 달라서(`<모듈>/<랩>`) 필수로 걸 수 없으므로, 고른 랩이 모두 통과했는지(고른 랩이 없으면 통과) 판정하는 `lab-ci 결과` 잡을 필수 체크로 쓴다. 잡 이름을 바꾸면 보호 규칙의 필수 체크도 함께 바꿔야 한다.
+- **예약 워크플로는 저장소에 60일 동안 활동이 없으면 GitHub 가 자동으로 끈다**(`disabled_inactivity`). 2026-12 에 `codeql`·`nightly` 가 꺼져, 필수 체크 `analyze` 가 PR 에서 돌지 않아 합치기가 막혔다(PR #11). 확인: `gh api repos/nohsundongtbell/qa-lab-practice/actions/workflows --jq '.workflows[] | "\(.state) \(.name)"'`. 다시 켜기: 저장소 Actions 탭에서 해당 워크플로 → "Enable workflow", 또는 `gh api -X PUT repos/nohsundongtbell/qa-lab-practice/actions/workflows/codeql.yml/enable`. 다시 켜도 이미 열린 PR 에서는 저절로 돌지 않으니, `codeql` 은 Actions 탭에서 PR 브랜치를 골라 "Run workflow"(수동 실행)로 돌린다.
 - **CodeQL 기본 설정(default setup)을 이미 켰다면** `codeql.yml`과 충돌합니다. 둘 중 하나만 쓰세요. 기본 설정을 쓸 거라면 `codeql.yml`을 지우고, 저장소 설정의 코드 스캐닝에서 `labs/security-testing-tools/scanner-triage/starter/scan-target`를 제외하세요.
 - 포크에서 온 PR에서는 `GITHUB_TOKEN`이 읽기 전용이라 이 워크플로들이 그대로 돕니다(`pull_request_target`은 쓰지 않습니다).
 
